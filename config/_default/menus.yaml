@@ -1,15 +1,25 @@
 main:
-  - identifier: home
-    name: Home
-    url: /
+  - identifier: services
+    name: Services
+    url: /#services
     weight: 10
+
+  - identifier: how-we-work
+    name: How we work
+    url: /#how-we-work
+    weight: 20
+
+  - identifier: agencies
+    name: For agencies
+    url: /#agencies
+    weight: 30
+
+  - identifier: portfolio
+    name: Work
+    url: /portfolio/
+    weight: 40
 
   - identifier: about
     name: About
     url: /about/
-    weight: 20
-
-  - identifier: portfolio
-    name: Portfolio
-    url: /portfolio/
-    weight: 30
+    weight: 50
