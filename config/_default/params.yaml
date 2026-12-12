@@ -1,23 +1,23 @@
-description: "Tortugas Consulting, LLC is a small consulting business operating out of North Carolina."
+description: "Tortugas Consulting, LLC is a small software firm in Raleigh-Durham, NC. Our team modernizes legacy systems, builds internal business apps, websites and back ends, and partners with agencies under their brand."
 keywords:
-  - consulting
-  - software
-  - development
+  - software consulting
+  - legacy modernization
+  - PHP upgrades
+  - internal business apps
   - web development
-  - PHP
+  - back-end development
+  - white-label development
+  - Go
+  - Rust
   - Ruby
-  - Node.js
-  - React
+  - Python
+  - PHP
+  - Raleigh-Durham
 
 author:
-  name: "Matthew M. Keeler"
-  email: "projects@tortugas-llc.com"
-  phone: "662 GNU-UTIL"
-  location: "Raleigh-Durham"
+  name: "Tortugas Consulting, LLC"
 
-social:
-  twitter: "keelerm84"
-  github: "keelerm84"
+location: "Raleigh-Durham, NC"
 
 contact:
   email: "projects@tortugas-llc.com"

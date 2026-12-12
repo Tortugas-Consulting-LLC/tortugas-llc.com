@@ -1,14 +1,8 @@
 {{ define "main" }}
-<div class="section">
-  <div class="container mx-auto px-4">
-    <header class="section-header">
-      <h1 class="section-title">{{ .Title }}</h1>
-      {{ if .Params.subtitle }}
-        <p class="section-subtitle">{{ .Params.subtitle }}</p>
-      {{ end }}
-    </header>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+{{ partial "page-header.html" . }}
+<div class="py-10 md:py-14">
+  <div class="wrap">
+    <div class="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {{ range .Pages.ByWeight }}
         {{ partial "portfolio/card.html" . }}
       {{ end }}

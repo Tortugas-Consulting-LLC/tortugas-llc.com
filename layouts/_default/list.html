@@ -1,35 +1,19 @@
 {{ define "main" }}
-<div class="section">
-  <div class="container mx-auto px-4">
-    <header class="section-header">
-      <h1 class="section-title">{{ .Title }}</h1>
-      {{ if .Params.subtitle }}
-        <p class="section-subtitle">{{ .Params.subtitle }}</p>
-      {{ end }}
-    </header>
+{{ partial "page-header.html" . }}
+<div class="py-10 md:py-14">
+  <div class="wrap">
+    {{ with .Content }}
+      <div class="prose md:prose-lg prose-tortugas mb-12 max-w-[70ch]">{{ . }}</div>
+    {{ end }}
 
-    <div class="prose prose-lg max-w-4xl mx-auto">
-      {{ .Content }}
-    </div>
-
-    {{ if .Pages }}
-      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {{ range .Pages }}
-          <article class="card">
-            <div class="p-6">
-              <h2 class="text-2xl font-bold text-gray-900 mb-2">
-                <a href="{{ .RelPermalink }}" class="hover:text-primary-600 transition">
-                  {{ .Title }}
-                </a>
-              </h2>
-              {{ if .Params.subtitle }}
-                <p class="text-gray-600 mb-4">{{ .Params.subtitle }}</p>
-              {{ end }}
-              {{ if .Summary }}
-                <p class="text-gray-700">{{ .Summary }}</p>
-              {{ end }}
-            </div>
-          </article>
+    {{ with .Pages }}
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {{ range . }}
+          <a href="{{ .RelPermalink }}" class="card group flex flex-col gap-2 p-6 text-ink no-underline transition-shadow hover:shadow-card">
+            <h2 class="text-[22px] leading-tight group-hover:text-tide">{{ .Title }}</h2>
+            {{ with .Params.subtitle }}<p class="text-[15px] text-muted">{{ . }}</p>{{ end }}
+            {{ with .Summary }}<p class="text-[15px] text-muted">{{ . | plainify | truncate 160 }}</p>{{ end }}
+          </a>
         {{ end }}
       </div>
     {{ end }}

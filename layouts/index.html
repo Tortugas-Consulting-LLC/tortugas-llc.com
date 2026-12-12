@@ -1,167 +1,190 @@
 {{ define "hero" }}
-  {{ partial "hero.html" . }}
+{{- $email := .Site.Params.contact.email -}}
+<section class="bg-tide text-shell" aria-labelledby="hero-title">
+  <div class="wrap pb-14 pt-6 md:pb-20 md:pt-12">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+      <div>
+        <p class="mb-5 inline-flex items-start gap-2 rounded-2xl bg-white/10 px-3 py-1.5 text-sm sm:rounded-full">
+          <span class="mt-[7px] h-2 w-2 flex-none rounded-full bg-coral" aria-hidden="true"></span>
+          <span>PHP 8.2 support ends December 31. Talk to us about upgrading.</span>
+        </p>
+        <h1 id="hero-title" class="mb-5 text-[clamp(36px,4.8vw,58px)] leading-[1.04] tracking-display">
+          We modernize the software your business runs on.
+        </h1>
+        <p class="max-w-[52ch] text-lg leading-relaxed text-[#D9ECE7]">
+          Tortugas is a small software firm. Our team upgrades aging systems, builds internal tools and websites, and takes on back-end work for agencies, with written weekly updates instead of meeting marathons.
+        </p>
+        <div class="my-6 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="mailto:{{ $email }}?subject=New%20project">Start a project</a>
+          <a class="btn btn-ghost" href="#agencies">Agency partnerships</a>
+        </div>
+        <p class="text-sm text-[#D9ECE7]">Building and maintaining client systems since 2012 · Go, Rust, Ruby, Python, PHP</p>
+      </div>
+
+      {{/* Sample weekly update: illustrative, labelled as sample content */}}
+      <aside class="relative rounded-card bg-white p-5 text-ink shadow-float sm:p-6" aria-label="Sample weekly update">
+        <img src="/images/brand/tortugas-mark.svg" alt="" width="76" height="76" class="absolute -right-6 -top-7 hidden h-[76px] w-[76px] lg:block" aria-hidden="true">
+        <div class="mb-1.5 flex flex-wrap justify-between gap-2 text-[13px] text-muted lg:pr-10">
+          <span>Weekly update · Friday</span><span>Week 6 of 8</span>
+        </div>
+        <h2 class="mb-3 text-xl leading-tight">Policy &amp; payroll system: PHP 7.4 to 8.3</h2>
+        <div class="mb-1.5 h-2 overflow-hidden rounded-full bg-seaglass" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Milestone progress">
+          <span class="block h-full w-3/4 bg-coral"></span>
+        </div>
+        <p class="text-[13px] text-muted">On schedule · 75% complete</p>
+        <ul class="mt-3.5 grid gap-2 text-[15px]">
+          {{ $done := `<svg width="18" height="18" viewBox="0 0 18 18" aria-label="Done" role="img" class="mt-[3px] flex-none"><circle cx="9" cy="9" r="9" fill="#0B4F4C"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` }}
+          <li class="flex gap-2.5">{{ $done | safeHTML }}<span>Framework upgraded and running on staging</span></li>
+          <li class="flex gap-2.5">{{ $done | safeHTML }}<span>38 deprecated calls replaced, tests passing</span></li>
+          <li class="flex gap-2.5"><svg width="18" height="18" viewBox="0 0 18 18" aria-label="In progress" role="img" class="mt-[3px] flex-none"><circle cx="9" cy="9" r="8" fill="none" stroke="#0B4F4C" stroke-width="2"/><path d="M9 1a8 8 0 0 1 0 16z" fill="#0B4F4C"/></svg><span>Rewriting the payroll export for the new PDF library</span></li>
+          <li class="flex gap-2.5"><svg width="18" height="18" viewBox="0 0 18 18" aria-label="Next" role="img" class="mt-[3px] flex-none"><circle cx="9" cy="9" r="8" fill="none" stroke="#0B4F4C" stroke-width="2" stroke-dasharray="3 3"/></svg><span>Production cutover, Tuesday after hours</span></li>
+        </ul>
+        <p class="mt-3.5 border-t border-seaglass pt-3 text-[13px] text-muted">Every client gets one of these each Friday. Sample content.</p>
+      </aside>
+    </div>
+  </div>
+</section>
 {{ end }}
 
 {{ define "main" }}
-<div id="main-content">
-  <!-- Feature Panels Section -->
-  <section class="section bg-gray-50">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Panel 1: Variety of Languages -->
-        <article class="card group hover:shadow-2xl">
-          <div class="p-8 text-center">
-            <div class="mb-6 flex justify-center">
-              <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center group-hover:bg-primary-200 transition-colors">
-                <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">A Variety of Languages</h3>
-            <p class="text-gray-700 leading-relaxed">
-              From dynamic languages like PHP and Ruby to strongly typed languages like C++ and Java,
-              we have the expertise you're looking for.
-            </p>
-          </div>
+{{- $email := .Site.Params.contact.email -}}
+
+<!-- Services -->
+<section id="services" class="band" aria-labelledby="services-title">
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2 id="services-title" class="h2">Modern work on the systems you already depend on</h2>
+    <p class="intro">Most of our clients don't need a rewrite. They need the software they rely on made safe, current and easier to change. We also build new tools when the old ones can't be saved.</p>
+
+    {{ $services := slice
+      (dict "t" "Legacy modernization" "d" "PHP, Rails and Python apps moved to supported versions, without a rewrite you did not need.")
+      (dict "t" "Internal business apps" "d" "Payroll, scheduling, intake and reporting tools shaped to how your team actually works.")
+      (dict "t" "Websites" "d" "Fast, accessible sites your staff can update, on hosting that stays patched.")
+      (dict "t" "Back-end and APIs" "d" "Integrations, data pipelines and services in Go, Rust, Ruby, Python and PHP.")
+      (dict "t" "Practical AI and automation" "d" "Document intake, reports and repetitive workflows, automated where it clearly saves time.")
+      (dict "t" "Ongoing care" "d" "A monthly retainer for updates, security patches and steady small improvements.")
+    }}
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {{ range $services }}
+        <article class="card p-6">
+          <h3 class="mb-2 text-[19px] leading-tight">{{ .t }}</h3>
+          <p class="text-[15px] leading-relaxed text-muted">{{ .d }}</p>
         </article>
-
-        <!-- Panel 2: More Than Just Coding -->
-        <article class="card group hover:shadow-2xl">
-          <div class="p-8 text-center">
-            <div class="mb-6 flex justify-center">
-              <div class="w-16 h-16 bg-contrast-100 rounded-full flex items-center justify-center group-hover:bg-contrast-200 transition-colors">
-                <svg class="w-8 h-8 text-contrast-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">More Than Just Coding</h3>
-            <p class="text-gray-700 leading-relaxed">
-              Good software developers write good code. Great developers understand the business.
-              We know the importance of balancing practicality with perfection, ensuring we always deliver the highest business value possible.
-            </p>
-          </div>
-        </article>
-
-        <!-- Panel 3: Already Have a Team? -->
-        <article class="card group hover:shadow-2xl">
-          <div class="p-8 text-center">
-            <div class="mb-6 flex justify-center">
-              <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center group-hover:bg-yellow-200 transition-colors">
-                <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                </svg>
-              </div>
-            </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">Already Have a Team?</h3>
-            <p class="text-gray-700 leading-relaxed">
-              Your company may already have a software team at your disposal, but the team is missing some critical experience.
-              We can provide guidance in these areas to help boost your team's effectiveness.
-            </p>
-          </div>
-        </article>
-      </div>
+      {{ end }}
     </div>
-  </section>
 
-  <!-- Pricing & Value Section -->
-  <section class="section">
-    <div class="container mx-auto px-4">
-      <!-- Pricing -->
-      <div class="mb-16 flex flex-col md:flex-row items-center gap-8">
-        <div class="w-full md:w-1/2">
-          <div class="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
-            <svg class="w-20 h-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-        </div>
-        <div class="w-full md:w-1/2">
-          <h3 class="text-3xl font-bold text-gray-900 mb-4">Pricing</h3>
-          <p class="text-gray-700 leading-relaxed text-lg">
-            Our affordable and flexible approach to pricing makes starting any project a breeze.
-            Whether you want to buy in bulk up front, or if you prefer a pay-as-you-go format,
-            Tortugas' metered development model can help address any company's budgeting needs.
-          </p>
-        </div>
-      </div>
-
-      <!-- Divider -->
-      <hr class="my-12 border-gray-300">
-
-      <!-- Maximizing Value -->
-      <div class="flex flex-col md:flex-row-reverse items-center gap-8">
-        <div class="w-full md:w-1/2">
-          <div class="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
-            <svg class="w-20 h-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
-        </div>
-        <div class="w-full md:w-1/2">
-          <h3 class="text-3xl font-bold text-gray-900 mb-4">Maximizing Value</h3>
-          <p class="text-gray-700 leading-relaxed text-lg mb-4">
-            Tortugas Consulting utilizes its experience to understand your business and help provide
-            the most appropriate solution so you can focus on doing what you do best; running your business.
-          </p>
-          <p class="text-gray-700 leading-relaxed text-lg">
-            We know the software we build has an impact on your lives. Your co-workers and clients are
-            going to use it on a daily basis. Working closely with you, we will develop solutions that
-            fit your needs at a price you can afford.
-          </p>
-        </div>
-      </div>
+    <div class="mt-6 flex flex-wrap items-center gap-2 text-sm">
+      <span class="mr-1 font-semibold">Languages we work in</span>
+      {{ range slice "Go" "Rust" "Ruby" "Python" "PHP" }}
+        <span class="chip text-sm">{{ . }}</span>
+      {{ end }}
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Testimonials Section -->
-  <section id="testimonials" class="section bg-gray-50">
-    <div class="container mx-auto px-4">
-      <div class="section-header">
-        <div class="flex items-center justify-center mb-4">
-          <svg class="w-12 h-12 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-          </svg>
-        </div>
-        <h2 class="section-title">Testimonials</h2>
+<!-- How we work -->
+<section id="how-we-work" class="band bg-white" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow">How we work</p>
+    <h2 id="how-title" class="h2">Async by design. Every decision in writing.</h2>
+    <p class="intro">We run projects the way well-maintained systems run: steadily, with a clear log. You never have to clear your calendar to see progress, and nothing important lives only in someone's memory.</p>
+
+    {{ $steps := slice
+      (dict "t" "Brief" "d" "Describe the problem in writing or in one call. We reply with a written plan and a fixed price for the first milestone.")
+      (dict "t" "Build" "d" "We work in weekly milestones on a staging copy, so your live system is never the test bed.")
+      (dict "t" "Review" "d" "Review on your own schedule. Demos are recorded and every decision is logged.")
+      (dict "t" "Care" "d" "After launch, a retainer keeps the system patched, documented and improving.")
+    }}
+    <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {{ range $i, $s := $steps }}
+        <li class="relative pt-9">
+          <span class="absolute left-0 top-2 h-4 w-4 rounded-full bg-tide ring-[5px] ring-seaglass" aria-hidden="true"></span>
+          {{ if lt $i 3 }}<span class="absolute left-7 right-[-12px] top-[15px] hidden h-0.5 bg-seaglass lg:block" aria-hidden="true"></span>{{ end }}
+          <h3 class="mb-1.5 text-[19px]"><span class="sr-only">Step {{ add $i 1 }}: </span>{{ $s.t }}</h3>
+          <p class="text-[15px] leading-relaxed text-muted">{{ $s.d }}</p>
+        </li>
+      {{ end }}
+    </ol>
+
+    <dl class="mt-10 grid gap-6 border-t border-line pt-7 sm:grid-cols-3">
+      <div>
+        <dt class="font-display text-[clamp(28px,3.4vw,40px)] font-semibold leading-tight text-tide">1 business day</dt>
+        <dd class="text-[15px] text-muted">Reply time on every retainer</dd>
       </div>
-
-      <div class="max-w-4xl mx-auto">
-        {{ range $index, $testimonial := .Site.Data.testimonials }}
-          <div class="card mb-8">
-            <div class="p-8 md:p-12">
-              <div class="mb-6">
-                <svg class="w-10 h-10 text-primary-200" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
-                </svg>
-              </div>
-
-              {{ if $testimonial.fullQuote }}
-                {{ range split $testimonial.fullQuote "\n" }}
-                  <p class="text-lg text-gray-700 leading-relaxed mb-4">{{ . }}</p>
-                {{ end }}
-              {{ else }}
-                <p class="text-lg text-gray-700 leading-relaxed mb-4">{{ $testimonial.quote }}</p>
-              {{ end }}
-
-              <div class="mt-8 pt-6 border-t border-gray-200">
-                <p class="font-bold text-gray-900 text-lg">{{ $testimonial.name }}</p>
-                <p class="text-gray-600">
-                  {{ if $testimonial.url }}
-                    <a href="{{ $testimonial.url }}" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 transition">
-                      {{ $testimonial.company }}
-                    </a>
-                  {{ else }}
-                    {{ $testimonial.company }}
-                  {{ end }}
-                </p>
-              </div>
-            </div>
-          </div>
-        {{ end }}
+      <div>
+        <dt class="font-display text-[clamp(28px,3.4vw,40px)] font-semibold leading-tight text-tide">Every Friday</dt>
+        <dd class="text-[15px] text-muted">A written update: shipped, next, blocked</dd>
       </div>
+      <div>
+        <dt class="font-display text-[clamp(28px,3.4vw,40px)] font-semibold leading-tight text-tide">One call a week</dt>
+        <dd class="text-[15px] text-muted">At most. Recorded demos cover the rest.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- For agencies -->
+<section id="agencies" class="band bg-abyss text-shell" aria-labelledby="agencies-title">
+  <div class="wrap grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="mb-2.5 text-[15px] font-semibold text-coral">For agencies</p>
+      <h2 id="agencies-title" class="h2">Your brand on the front. Our team on the back end.</h2>
+      <p class="intro text-shell/90">Design and marketing agencies bring us in when a project needs more than a theme: a legacy rescue, an integration, a custom back end. We work under your name, in your repositories, and we never contact your client unless you ask us to.</p>
+      <a class="btn btn-primary" href="mailto:{{ $email }}?subject=Partner%20rates">Request partner rates</a>
     </div>
-  </section>
-</div>
+
+    {{ $points := slice
+      (dict "t" "White-label by default" "d" "Your name on the work, an NDA from day one, no client contact unless you ask.")
+      (dict "t" "Your tools" "d" "We work in your repositories, tracker and chat.")
+      (dict "t" "Clean handovers" "d" "Written docs with every milestone, so your team can own what we build.")
+      (dict "t" "Simple pricing" "d" "Hourly or a monthly retainer, quoted up front.")
+      (dict "t" "Reliable replies" "d" "Within one business day, in writing.")
+    }}
+    <ul>
+      {{ range $points }}
+        <li class="grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 border-b border-line-dark py-3.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" class="mt-1" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#FF6A3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <b class="block font-semibold">{{ .t }}</b>
+            <span class="text-[15px] text-muted-dark">{{ .d }}</span>
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<!-- Selected work -->
+<section id="work" class="band" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2 id="work-title" class="h2">Long partnerships, not one-off launches</h2>
+    <div class="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      {{ with site.GetPage "/portfolio/kansas-life" }}
+      <a href="{{ .RelPermalink }}" class="group flex flex-col gap-2.5 rounded-card bg-tide p-6 text-shell no-underline transition-colors hover:bg-tide-hover sm:p-7">
+        <span class="font-display text-[clamp(40px,5vw,64px)] font-semibold leading-none text-coral">Since 2012</span>
+        <span class="text-sm text-[#D9ECE7]">Kansas Life · Independent insurance agency</span>
+        <h3 class="text-[clamp(21px,2.2vw,27px)] leading-tight">An in-house payroll and policy tracking system, built and maintained for over a decade</h3>
+        <p class="text-[15px] leading-relaxed text-[#D9ECE7]">We designed and built the system Kansas Life uses to run payroll and track policies, automating routine work and reducing operating costs. We still look after its architecture and servers today.</p>
+        <span class="mt-auto flex flex-wrap gap-1.5 pt-2">
+          <span class="chip">PHP</span><span class="chip">Architecture</span><span class="chip">Server administration</span>
+        </span>
+        <span class="text-sm font-semibold text-seaglass group-hover:underline">Read the case study →</span>
+      </a>
+      {{ end }}
+      {{ with site.GetPage "/portfolio/young-life-leaders" }}
+      <a href="{{ .RelPermalink }}" class="card group flex flex-col gap-2.5 p-6 text-ink no-underline transition-shadow hover:shadow-card sm:p-7">
+        <span class="text-sm text-muted">Young Life Global Leaders · Non-profit · Since 2013</span>
+        <h3 class="text-[clamp(21px,2.2vw,27px)] leading-tight">A Rails platform for training leaders worldwide</h3>
+        <p class="text-[15px] leading-relaxed text-muted">A custom application to manage programs, track participants and share resources with leaders around the world, with ongoing maintenance.</p>
+        <span class="mt-auto flex flex-wrap gap-1.5 pt-2">
+          <span class="chip">Ruby on Rails</span><span class="chip">Database design</span><span class="chip">Ongoing care</span>
+        </span>
+        <span class="text-sm font-semibold text-tide group-hover:underline">Read the case study →</span>
+      </a>
+      {{ end }}
+    </div>
+    <p class="mt-6"><a href="/portfolio/" class="font-semibold text-tide underline underline-offset-4 hover:text-tide-hover">See all our work</a></p>
+  </div>
+</section>
 {{ end }}

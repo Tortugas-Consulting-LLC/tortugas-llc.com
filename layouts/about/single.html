@@ -1,72 +1,22 @@
 {{ define "main" }}
-<div class="section">
-  <div class="container mx-auto px-4">
-    <!-- Who We Are Section -->
-    <header class="mb-12 text-center">
-      <h1 class="section-title">{{ .Title }}</h1>
-      {{ if .Params.subtitle }}
-        <p class="section-subtitle">{{ .Params.subtitle }}</p>
-      {{ end }}
-    </header>
+{{ partial "page-header.html" . }}
+<div class="py-10 md:py-14">
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+    <article class="prose md:prose-lg prose-tortugas max-w-[70ch]">
+      {{ .Content }}
+    </article>
 
-    <!-- Content -->
-    <div class="max-w-4xl mx-auto mb-16">
-      <div class="prose prose-lg max-w-none">
-        {{ .Content }}
+    <aside class="lg:pt-2">
+      <div class="rounded-card bg-tide p-6 text-shell lg:sticky lg:top-28">
+        <img src="/images/brand/tortugas-logo-horizontal-reversed.svg" alt="Tortugas" width="139" height="32" class="mb-5 h-8 w-auto">
+        <dl class="grid gap-4 text-[15px]">
+          <div><dt class="text-[#D9ECE7]">Building client systems since</dt><dd class="font-display text-[28px] font-semibold leading-tight text-coral">2012</dd></div>
+          <div><dt class="text-[#D9ECE7]">Based in</dt><dd class="font-semibold">{{ .Site.Params.location }}</dd></div>
+          <div><dt class="text-[#D9ECE7]">Languages</dt><dd class="font-semibold">Go, Rust, Ruby, Python, PHP</dd></div>
+        </dl>
+        <a href="mailto:{{ .Site.Params.contact.email }}?subject=New%20project" class="btn btn-primary mt-6 w-full">Start a project</a>
       </div>
-
-      <!-- Profile Section -->
-      <div class="mt-12 bg-gray-50 rounded-lg p-8">
-        <div class="flex flex-col md:flex-row items-center gap-6">
-          <div class="flex-shrink-0">
-            {{ $profileImage := resources.Get "images/matthew-m-keeler.jpg" }}
-            {{ if $profileImage }}
-              {{ $resized := $profileImage.Resize "256x" }}
-              <img
-                src="{{ $resized.RelPermalink }}"
-                alt="Matthew M. Keeler"
-                class="w-32 h-32 rounded-full object-cover"
-              />
-            {{ end }}
-          </div>
-          <div class="flex-1 text-center md:text-left">
-            <p class="text-gray-600 mb-4">Connect with me:</p>
-            <div class="flex gap-4 justify-center md:justify-start">
-              <a href="https://github.com/{{ .Site.Params.social.github }}" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-gray-900 transition">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Timeline Section -->
-    <section>
-      <div class="section-header">
-        <h2 class="section-title">Company History</h2>
-      </div>
-
-      <div class="max-w-4xl mx-auto">
-        <ol class="relative border-l-4 border-primary-200 ml-4">
-          {{ range .Site.Data.timeline }}
-            <li class="mb-10 ml-8">
-              <span class="absolute flex items-center justify-center w-12 h-12 bg-primary-600 rounded-full -left-6 ring-4 ring-white">
-                <span class="text-white font-bold text-sm">{{ .year }}</span>
-              </span>
-
-              <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <time class="block mb-2 text-sm font-normal leading-none text-gray-500">{{ .year }}</time>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">{{ .title }}</h3>
-                <p class="text-gray-700">{{ .description }}</p>
-              </div>
-            </li>
-          {{ end }}
-        </ol>
-      </div>
-    </section>
+    </aside>
   </div>
 </div>
 {{ end }}

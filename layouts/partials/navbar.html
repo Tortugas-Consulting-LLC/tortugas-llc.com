@@ -1,54 +1,54 @@
-<header id="header" class="sticky top-0 z-50 bg-white shadow-md">
-  <div class="container mx-auto px-4">
-    <nav class="flex items-center justify-between py-4">
-      <!-- Logo -->
-      <a href="/" class="text-xl md:text-2xl font-bold text-gray-900 hover:text-primary-600 transition-colors">
-        Tortugas Consulting, LLC
+{{- /* Tide nav with the reversed logo on the homepage; Shell nav with the standard logo elsewhere. */ -}}
+{{- $dark := .IsHome -}}
+{{- $email := .Site.Params.contact.email -}}
+<header id="header" class="sticky top-0 z-50 {{ if $dark }}bg-tide text-shell{{ else }}border-b border-line bg-shell/95 text-ink backdrop-blur{{ end }}">
+  <div class="wrap">
+    <nav class="flex items-center gap-6 py-4" aria-label="Main">
+      <a href="/" class="mr-auto flex-none" aria-label="Tortugas Consulting, LLC home">
+        <img
+          src="/images/brand/{{ if $dark }}tortugas-logo-horizontal-reversed.svg{{ else }}tortugas-logo-horizontal.svg{{ end }}"
+          alt="Tortugas"
+          width="152" height="35"
+          class="h-8 w-auto sm:h-9"
+        >
       </a>
 
-      <!-- Mobile menu button -->
-      <button
-        id="mobile-menu-toggle"
-        class="lg:hidden text-gray-600 hover:text-gray-900 focus:outline-none focus:text-gray-900"
-        aria-label="Toggle mobile menu"
-        aria-expanded="false"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-
-      <!-- Desktop Navigation -->
-      <ul class="hidden lg:flex space-x-8">
+      <ul class="hidden items-center gap-6 lg:flex">
         {{ range .Site.Menus.main }}
+          {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
           <li>
-            <a
-              href="{{ .URL }}"
-              class="nav-link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}active{{ end }}"
-            >
-              {{ .Name }}
-            </a>
+            <a href="{{ .URL }}"
+               class="nav-link {{ if $dark }}text-shell/90 hover:text-white{{ else }}text-muted hover:text-ink{{ end }} {{ if $active }}underline decoration-coral decoration-2 underline-offset-8 {{ if $dark }}text-white{{ else }}text-ink{{ end }}{{ end }}"
+               {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>
           </li>
         {{ end }}
       </ul>
+
+      <a href="mailto:{{ $email }}?subject=New%20project" class="btn btn-primary hidden sm:inline-flex">Start a project</a>
+
+      <button
+        id="mobile-menu-toggle"
+        class="-mr-2 flex h-11 w-11 items-center justify-center rounded-btn lg:hidden {{ if $dark }}hover:bg-white/10{{ else }}hover:bg-ink/5{{ end }}"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
     </nav>
 
-    <!-- Mobile Navigation -->
-    <div
-      id="mobile-menu"
-      class="hidden lg:hidden pb-4"
-    >
-      <ul class="flex flex-col space-y-2">
+    <div id="mobile-menu" class="hidden pb-4 lg:hidden">
+      <ul class="flex flex-col border-t {{ if $dark }}border-white/15{{ else }}border-line{{ end }} pt-2">
         {{ range .Site.Menus.main }}
           <li>
-            <a
-              href="{{ .URL }}"
-              class="block py-2 px-4 nav-link {{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}active{{ end }} rounded hover:bg-gray-50"
-            >
-              {{ .Name }}
-            </a>
+            <a href="{{ .URL }}" class="flex min-h-[44px] items-center rounded-btn px-2 text-base font-medium no-underline {{ if $dark }}hover:bg-white/10{{ else }}hover:bg-ink/5{{ end }}">{{ .Name }}</a>
           </li>
         {{ end }}
+        <li class="pt-2 sm:hidden">
+          <a href="mailto:{{ $email }}?subject=New%20project" class="btn btn-primary w-full">Start a project</a>
+        </li>
       </ul>
     </div>
   </div>

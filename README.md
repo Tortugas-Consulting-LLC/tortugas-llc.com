@@ -10,7 +10,7 @@ Complete rebuild of tortugas-llc.com, migrated from Assemble.io to Hugo with mod
 
 ## Tech Stack
 
-- **Hugo** v0.121+ (Extended) - Static site generator
+- **Hugo** v0.152+ (Extended) - Static site generator
 - **Tailwind CSS** v3.4 - Utility-first CSS
 - **Vanilla JavaScript** - No jQuery
 - **GitHub Actions** - Automated deployment
@@ -41,7 +41,6 @@ Visit http://localhost:1313 to preview the site.
 │   └── portfolio/    # 6 portfolio projects
 ├── layouts/          # HTML templates
 ├── assets/           # CSS, JS, images
-├── data/             # YAML data files
 └── static/           # Static assets
 ```
 
@@ -63,23 +62,6 @@ website: "https://example.com"
 ---
 ```
 
-### Update Timeline
-
-Edit `data/timeline.yaml`:
-```yaml
-- year: 2024
-  title: "Milestone"
-  description: "Description"
-```
-
-### Update Skills
-
-Edit `data/skills.yaml`:
-```yaml
-- name: "Technology"
-  level: 85
-```
-
 ## Deployment
 
 Automatic deployment on push to `master`:
@@ -93,7 +75,7 @@ GitHub Actions builds and deploys to https://tortugas-llc.com
 ## Features
 
 - Modern responsive design
-- Portfolio filtering (PHP, Node.js, Ruby, React)
+- Carapace brand identity in the Tide palette (tokens in `tailwind.config.js` and `assets/css/main.css`; source kit in Tortugas-Consulting-LLC/logos)
 - Mobile-first responsive layout
 - SEO optimized
 - Fast static site generation
@@ -112,9 +94,8 @@ Old Assemble.io site preserved in `legacy` branch.
 
 ## Contact
 
-**Matthew M. Keeler**
+**Tortugas Consulting, LLC**
 - Email: projects@tortugas-llc.com
-- GitHub: [@keelerm84](https://github.com/keelerm84)
 
 ---
 
