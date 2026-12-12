@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+// Tortugas brand tokens: Carapace identity, Tide palette (brand/BRAND.md v1.0).
 module.exports = {
   content: [
     './layouts/**/*.html',
@@ -8,56 +9,54 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
-        },
-        contrast: {
-          DEFAULT: '#8dc153',
-          50: '#f6faf1',
-          100: '#e8f5dd',
-          200: '#d4ebbe',
-          300: '#b6dd94',
-          400: '#9bcd6e',
-          500: '#8dc153',
-          600: '#6fa03e',
-          700: '#577b32',
-          800: '#47622b',
-          900: '#3c5226',
-        },
+        tide: { DEFAULT: '#0B4F4C', hover: '#0E625E' },
+        coral: { DEFAULT: '#FF6A3D', text: '#B23C14' },
+        seaglass: '#A8DCCF',
+        shell: '#F6F4EF',
+        abyss: { DEFAULT: '#0A1F1E', raised: '#102B29' },
+        ink: '#0D1A19',
+        muted: { DEFAULT: '#4B5856', dark: '#A9BDB9' },
+        line: { DEFAULT: '#DCE3E0', dark: '#22403D' },
       },
       fontFamily: {
-        sans: [
-          'Inter',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Segoe UI',
-          'Roboto',
-          'Helvetica Neue',
-          'Arial',
-          'sans-serif',
-        ],
+        display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
-      container: {
-        center: true,
-        padding: {
-          DEFAULT: '1rem',
-          sm: '2rem',
-          lg: '4rem',
-          xl: '5rem',
-          '2xl': '6rem',
+      borderRadius: {
+        tag: '6px',
+        btn: '10px',
+        card: '18px',
+      },
+      maxWidth: {
+        site: '1180px',
+      },
+      boxShadow: {
+        card: '0 1px 0 rgba(13, 26, 25, .06), 0 12px 32px -16px rgba(13, 26, 25, .25)',
+        float: '0 24px 50px -24px rgba(0, 0, 0, .5), 0 0 0 1px rgba(127, 127, 127, .15)',
+      },
+      letterSpacing: {
+        display: '-0.02em',
+      },
+      typography: ({ theme }) => ({
+        tortugas: {
+          css: {
+            '--tw-prose-body': theme('colors.ink'),
+            '--tw-prose-headings': theme('colors.ink'),
+            '--tw-prose-links': theme('colors.tide.DEFAULT'),
+            '--tw-prose-bold': theme('colors.ink'),
+            '--tw-prose-bullets': theme('colors.tide.DEFAULT'),
+            '--tw-prose-counters': theme('colors.muted.DEFAULT'),
+            '--tw-prose-hr': theme('colors.line.DEFAULT'),
+            '--tw-prose-quotes': theme('colors.ink'),
+            '--tw-prose-quote-borders': theme('colors.seaglass'),
+            'h1, h2, h3, h4': {
+              fontFamily: theme('fontFamily.display').join(', '),
+              fontWeight: '600',
+              letterSpacing: '-0.015em',
+            },
+          },
         },
-      },
+      }),
     },
   },
   plugins: [

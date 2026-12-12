@@ -2,128 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Brand tokens (mirrors brand/tokens.css in Tortugas-Consulting-LLC/logos) */
+:root {
+  --tg-tide: #0B4F4C;
+  --tg-tide-hover: #0E625E;
+  --tg-coral: #FF6A3D;
+  --tg-coral-text: #B23C14;
+  --tg-sea-glass: #A8DCCF;
+  --tg-shell: #F6F4EF;
+  --tg-white: #FFFFFF;
+  --tg-abyss: #0A1F1E;
+  --tg-abyss-raised: #102B29;
+  --tg-ink: #0D1A19;
+  --tg-muted: #4B5856;
+  --tg-muted-dark: #A9BDB9;
+  --tg-line: #DCE3E0;
+  --tg-line-dark: #22403D;
+}
+
 @layer base {
   html {
     @apply scroll-smooth;
+    scroll-padding-top: 88px;
   }
 
   body {
-    @apply text-gray-900 bg-white antialiased;
+    @apply bg-shell text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--tg-coral);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Buttons */
+  /* Layout */
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
+  }
+
+  .band {
+    @apply py-12 md:py-20;
+  }
+
+  /* Buttons: 44px minimum height, 10px radius */
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-lg transition duration-200 focus:outline-none focus:ring-4;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-[15px] font-semibold no-underline transition-colors duration-150;
   }
 
+  /* Coral always carries Ink text, never white */
   .btn-primary {
-    @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-300;
+    @apply bg-coral text-ink hover:bg-[#ff8560];
   }
 
-  .btn-contrast {
-    @apply bg-contrast text-white hover:bg-contrast-600 focus:ring-contrast-300;
+  .btn-ghost {
+    @apply bg-transparent text-current shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-white/10;
   }
 
-  .btn-outline {
-    @apply border-2 border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50;
+  .btn-ghost-light {
+    @apply bg-transparent text-tide shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-tide/5;
   }
 
   /* Navigation */
   .nav-link {
-    @apply text-gray-600 hover:text-gray-900 font-medium transition-colors duration-200;
+    @apply rounded-md px-1 py-2 text-[15px] font-medium no-underline transition-colors;
   }
 
-  .nav-link.active {
-    @apply text-primary-600;
-  }
-
-  /* Cards */
+  /* Cards: 18px radius */
   .card {
-    @apply bg-white rounded-lg shadow-md overflow-hidden transition-shadow duration-300 hover:shadow-xl;
+    @apply rounded-card bg-white shadow-[0_0_0_1px_rgba(127,127,127,.2)];
   }
 
-  /* Portfolio Item */
-  .portfolio-item {
-    @apply transition-shadow duration-300;
+  .chip {
+    @apply inline-flex items-center rounded-full bg-seaglass px-3 py-1 text-[13px] font-medium text-ink;
   }
 
-  /* Browser Window Mockup */
+  /* Section headings */
+  .eyebrow {
+    @apply mb-2.5 text-[15px] font-semibold text-coral-text;
+  }
+
+  .h2 {
+    @apply mb-3.5 font-display text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.08] tracking-[-0.015em];
+  }
+
+  .intro {
+    @apply mb-7 max-w-[60ch] text-[17px] leading-relaxed;
+  }
+
+  /* Browser window frame for portfolio screenshots */
   .browser-window {
-    @apply rounded-lg shadow-2xl overflow-hidden mb-8 bg-white;
+    @apply overflow-hidden rounded-card bg-white shadow-card ring-1 ring-line;
   }
 
   .browser-header {
-    @apply bg-gray-200 px-4 py-3 flex items-center;
+    @apply flex items-center gap-3 bg-[#E9ECEC] px-4 py-2.5;
   }
 
   .browser-dots {
-    @apply flex space-x-2 mr-4;
+    @apply flex flex-none gap-2;
   }
 
-  .browser-dot {
-    @apply w-3 h-3 rounded-full;
-  }
-
-  .browser-dot.red {
-    @apply bg-red-500;
-  }
-
-  .browser-dot.yellow {
-    @apply bg-yellow-500;
-  }
-
-  .browser-dot.green {
-    @apply bg-green-500;
+  .browser-dots span {
+    @apply h-[11px] w-[11px] rounded-full bg-[#C7CDCC];
   }
 
   .browser-address-bar {
-    @apply flex-1 bg-white rounded px-4 py-1 text-sm text-gray-600;
+    @apply min-w-0 flex-1 truncate rounded-[7px] bg-white px-3 py-1 text-[13px] text-muted;
   }
 
   /* Scroll to top button */
   .scroll-to-top {
-    @apply fixed bottom-8 right-8 bg-primary-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 hover:bg-primary-700 hover:scale-110 cursor-pointer z-50;
+    @apply fixed bottom-6 right-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-tide text-shell shadow-card transition-opacity duration-300 hover:bg-tide-hover;
   }
 
   .scroll-to-top.hidden {
-    @apply opacity-0 invisible;
-  }
-
-  /* Hero section */
-  .hero {
-    @apply relative bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20 md:py-32;
-  }
-
-  .hero-content {
-    @apply container mx-auto px-4 text-center;
-  }
-
-  /* Section spacing */
-  .section {
-    @apply py-16 md:py-20;
-  }
-
-  .section-header {
-    @apply text-center mb-12;
-  }
-
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold text-gray-900 mb-4;
-  }
-
-  .section-subtitle {
-    @apply text-lg text-gray-600 max-w-2xl mx-auto;
-  }
-}
-
-@layer utilities {
-  .no-mg-t {
-    @apply mt-0;
-  }
-
-  .no-mg-b {
-    @apply mb-0;
+    @apply invisible opacity-0;
   }
 }
