@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76.20 88.00" width="76" height="88" role="img" aria-label="Tortugas mark"><title>Tortugas mark</title><path fill="#0B4F4C" d="M39.85 3.03L39.85 25.99L52.82 33.48L72.71 22.00ZM74.46 25.03L54.57 36.51L54.57 51.49L74.46 62.97ZM72.71 66.00L52.82 54.52L39.85 62.01L39.85 84.97ZM36.35 84.97L36.35 62.01L23.38 54.52L3.49 66.00ZM1.74 62.97L21.63 51.49L21.63 36.51L1.74 25.03ZM3.49 22.00L23.38 33.48L36.35 25.99L36.35 3.03Z"/><path fill="#FF6A3D" d="M38.10 29.02L25.13 36.51L25.13 51.49L38.10 58.98L51.07 51.49L51.07 36.51Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 37.0 97.0 57.0" width="388" height="228" role="img" aria-label="Tortugas mark"><title>Tortugas mark</title><defs><clipPath id="mc"><path d="M11 72 A35 35 0 0 1 81 72 Z"/></clipPath>
+<mask id="mm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+<rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
+<circle cx="89" cy="61" r="2.2" fill="#000"/>
+<path d="M11 72 A35 35 0 0 1 81 72 Z" fill="none" stroke="#000" stroke-width="7"/><path d="M11 72 A35 35 0 0 1 81 72 Z" fill="#fff"/>
+<g clip-path="url(#mc)" stroke="#000" stroke-width="4"><line x1="0" y1="58" x2="100" y2="58"/><line x1="0" y1="44.88" x2="100" y2="44.88"/></g></mask></defs>
+<g fill="#0B4F4C"><g mask="url(#mm)">
+<path d="M74 72 L74 62 Q74 54 82 54 L88 54 Q97 54 97 63 Q97 72 88 72 Z"/>
+<path d="M14 60 L0 73 L14 73 Z"/>
+<g clip-path="url(#mc)"><rect width="100" height="100"/><rect width="100" height="44.88" fill="#FF6A3D"/></g></g>
+<path d="M14 80 H30 V88 Q30 94 24 94 H20 Q14 94 14 88 Z"/>
+<path d="M56 80 H72 V88 Q72 94 66 94 H62 Q56 94 56 88 Z"/>
+<rect x="11" y="75" width="70" height="8" rx="4"/></g></svg>

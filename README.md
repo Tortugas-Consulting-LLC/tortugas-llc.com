@@ -75,7 +75,7 @@ GitHub Actions builds and deploys to https://tortugas-llc.com
 ## Features
 
 - Modern responsive design
-- Carapace brand identity in the Tide palette (tokens in `tailwind.config.js` and `assets/css/main.css`; source kit in Tortugas-Consulting-LLC/logos)
+- Strata mark (head, feet and tail) in the Tide palette (tokens in `tailwind.config.js` and `assets/css/main.css`; source kit in Tortugas-Consulting-LLC/logos)
 - Mobile-first responsive layout
 - SEO optimized
 - Fast static site generation

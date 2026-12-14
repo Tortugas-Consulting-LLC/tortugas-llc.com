@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="11.9 6 76.2 88"><style>.r{fill:#0B4F4C}.c{fill:#FF6A3D}@media (prefers-color-scheme:dark){.r{fill:#F6F4EF}}</style><path class="r" d="M53.00 11.20L53.00 31.27L64.72 38.04L82.11 28.00ZM85.11 33.20L67.72 43.23L67.72 56.77L85.11 66.80ZM82.11 72.00L64.72 61.96L53.00 68.73L53.00 88.80ZM47.00 88.80L47.00 68.73L35.28 61.96L17.89 72.00ZM14.89 66.80L32.28 56.77L32.28 43.23L14.89 33.20ZM17.89 28.00L35.28 38.04L47.00 31.27L47.00 11.20Z"/><path class="c" d="M50.00 36.46L38.28 43.23L38.28 56.77L50.00 63.54L61.72 56.77L61.72 43.23Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.0 15.0 101.0 101.0"><style>.b{fill:#0B4F4C}@media (prefers-color-scheme:dark){.b{fill:#F6F4EF}}</style><defs><clipPath id="fc"><path d="M11 72 A35 35 0 0 1 81 72 Z"/></clipPath>
+<mask id="fm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+<rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
+<circle cx="89" cy="61" r="2.2" fill="#000"/>
+<path d="M11 72 A35 35 0 0 1 81 72 Z" fill="none" stroke="#000" stroke-width="7"/><path d="M11 72 A35 35 0 0 1 81 72 Z" fill="#fff"/>
+<g clip-path="url(#fc)" stroke="#000" stroke-width="4"><line x1="0" y1="58" x2="100" y2="58"/><line x1="0" y1="44.88" x2="100" y2="44.88"/></g></mask></defs>
+<g class="b"><g mask="url(#fm)">
+<path d="M74 72 L74 62 Q74 54 82 54 L88 54 Q97 54 97 63 Q97 72 88 72 Z"/>
+<path d="M14 60 L0 73 L14 73 Z"/>
+<g clip-path="url(#fc)"><rect width="100" height="100"/><rect width="100" height="44.88" fill="#FF6A3D"/></g></g>
+<path d="M14 80 H30 V88 Q30 94 24 94 H20 Q14 94 14 88 Z"/>
+<path d="M56 80 H72 V88 Q72 94 66 94 H62 Q56 94 56 88 Z"/>
+<rect x="11" y="75" width="70" height="8" rx="4"/></g></svg>
