@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="11.9 6 76.2 88"><style>.r{fill:#0B4F4C}.c{fill:#FF6A3D}@media (prefers-color-scheme:dark){.r{fill:#F6F4EF}}</style><path class="r" d="M53.00 11.20L53.00 31.27L64.72 38.04L82.11 28.00ZM85.11 33.20L67.72 43.23L67.72 56.77L85.11 66.80ZM82.11 72.00L64.72 61.96L53.00 68.73L53.00 88.80ZM47.00 88.80L47.00 68.73L35.28 61.96L17.89 72.00ZM14.89 66.80L32.28 56.77L32.28 43.23L14.89 33.20ZM17.89 28.00L35.28 38.04L47.00 31.27L47.00 11.20Z"/><path class="c" d="M50.00 36.46L38.28 43.23L38.28 56.77L50.00 63.54L61.72 56.77L61.72 43.23Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6.300000000000001 1.0 99.0 99.0"><style>.b{fill:#0B4F4C}@media (prefers-color-scheme:dark){.b{fill:#F6F4EF}}</style><defs><clipPath id="fc"><path d="M20 53 A30 34 0 1 1 80 53 A30 34 0 1 1 20 53 Z"/></clipPath>
+<mask id="fm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+<rect x="-10" y="-10" width="120" height="120" fill="#fff"/>
+<path d="M20 53 A30 34 0 1 1 80 53 A30 34 0 1 1 20 53 Z" fill="none" stroke="#000" stroke-width="7"/><path d="M20 53 A30 34 0 1 1 80 53 A30 34 0 1 1 20 53 Z" fill="#fff"/>
+<g clip-path="url(#fc)"><g transform="translate(50 53) scale(0.714 0.810) translate(-50 -50)"><polyline points="40,4 40,32 27,55 4,61" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polyline points="40,32 57,42 66,24 72,4" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polyline points="66,24 96,36" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polyline points="57,42 70,58 96,66" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polyline points="70,58 48,68 42,96" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polyline points="48,68 27,55" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/></g></g></mask></defs>
+<g mask="url(#fm)" class="b">
+<path d="M42.5 22 L42.5 12 Q42.5 3 50 3 Q57.5 3 57.5 12 L57.5 22 Z"/>
+<ellipse cx="19" cy="32" rx="7" ry="12" transform="rotate(-55 19 32)"/>
+<ellipse cx="81" cy="32" rx="7" ry="12" transform="rotate(55 81 32)"/>
+<ellipse cx="23" cy="78" rx="7" ry="12" transform="rotate(-140 23 78)"/>
+<ellipse cx="77" cy="78" rx="7" ry="12" transform="rotate(140 77 78)"/>
+<path d="M44 82 L50 98 L56 82 Z"/>
+<g clip-path="url(#fc)"><rect width="100" height="100"/>
+<g transform="translate(50 53) scale(0.714 0.810) translate(-50 -50)"><polygon points="40,32 57,42 70,58 48,68 27,55" fill="#FF6A3D"/></g></g></g></svg>
