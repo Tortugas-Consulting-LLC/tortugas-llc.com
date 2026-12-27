@@ -1,0 +1,8 @@
+{{- /* Inline a Nib drawing from assets/nib so its parts can be animated from CSS.
+      Usage: {{ partial "nib.html" "swap" }}. The drawings are decorative (aria-hidden). */ -}}
+{{- $name := . -}}
+{{- with resources.Get (printf "nib/%s.svg" $name) -}}
+{{- .Content | strings.TrimSpace | safeHTML -}}
+{{- else -}}
+{{- errorf "No Nib drawing named %q in assets/nib" $name -}}
+{{- end -}}

@@ -1,24 +1,29 @@
-description: "Tortugas Consulting, LLC is a small consulting business operating out of North Carolina."
+description: "Tortugas Consulting, LLC is a small software firm in Raleigh-Durham, NC. Our team modernizes legacy systems, untangles their architecture, builds custom business software and back ends, and works with agencies under their brand."
 keywords:
-  - consulting
-  - software
-  - development
+  - software consulting
+  - legacy modernization
+  - PHP upgrades
+  - internal business apps
   - web development
-  - PHP
+  - back-end development
+  - white-label development
+  - Go
+  - Rust
   - Ruby
-  - Node.js
-  - React
+  - Python
+  - PHP
+  - Raleigh-Durham
 
 author:
-  name: "Matthew M. Keeler"
-  email: "projects@tortugas-llc.com"
-  phone: "662 GNU-UTIL"
-  location: "Raleigh-Durham"
+  name: "Tortugas Consulting, LLC"
 
-social:
-  twitter: "keelerm84"
-  github: "keelerm84"
+location: "Raleigh-Durham, NC"
 
 contact:
   email: "projects@tortugas-llc.com"
+  # Where the contact form sends messages, and the public Turnstile key that checks the sender
+  # is a person. Until both are set, the live site shows an email button instead of the form;
+  # `hugo server` shows the form but cannot send it.
+  form_endpoint: "https://contact.tortugas-llc.com/"
+  turnstile_sitekey: "0x4AAAAAAHEVlF9AeMYYKWVF"
   phone: "662 GNU-UTIL"

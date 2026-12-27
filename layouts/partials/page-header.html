@@ -1,0 +1,12 @@
+{{- /* Inner page header: a flat color field with the title and one Nib scene.
+      Front matter: scene (a drawing in assets/nib) and tint (a ground color from tokens.css, by name). */ -}}
+<header class="ph" style="background: {{ printf "var(--ground-%s)" (.Params.tint | default "sky") | safeCSS }}">
+  <div class="w">
+    <div>
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="lede">{{ . }}</p>{{ end }}
+    </div>
+    {{ with .Params.scene }}{{ partial "nib.html" . }}{{ end }}
+  </div>
+</header>

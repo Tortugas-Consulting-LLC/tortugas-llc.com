@@ -1,5 +1,5 @@
 baseURL: "https://tortugas-llc.com/"
-languageCode: "en-us"
+locale: "en-us"
 title: "Tortugas Consulting, LLC"
 theme: []
 
@@ -8,9 +8,10 @@ enableRobotsTXT: true
 enableGitInfo: true
 enableEmoji: false
 
-# Taxonomies for portfolio filtering
-taxonomies:
-  technology: technologies
+# Case studies list their technologies, but there are no pages for browsing by technology.
+disableKinds:
+  - taxonomy
+  - term
 
 # Output formats
 outputs:
@@ -29,12 +30,6 @@ markup:
     style: monokai
     lineNos: false
 
-# Image processing
-imaging:
-  resampleFilter: "Lanczos"
-  quality: 85
-  anchor: "Smart"
-
 # Minification (production)
 minify:
   disableXML: true
@@ -44,9 +39,11 @@ minify:
 permalinks:
   portfolio: "/:contentbasename/"
 
-# Related content
-related:
-  includeNewer: true
-  indices:
-    - name: technologies
-      weight: 100
+# Rebuild the Tailwind CSS when templates or the Tailwind config change, so the dev server
+# picks up new utility classes without a restart.
+build:
+  cachebusters:
+    - source: layouts/.*\.html
+      target: css
+    - source: (postcss|tailwind)\.config\.js
+      target: css

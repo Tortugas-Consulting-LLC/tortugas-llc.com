@@ -1,0 +1,31 @@
+/* Copied from tokens.css in the logos repository. Change colors there first. */
+:root {
+  --ink: #1C1A17;
+  --paper: #FFFFFF;
+  --spot-cobalt: #2F5FCB;
+  --spot-red: #E2472F;
+  --spot-amber: #F2A62B;
+  --spot-teal: #2BA6A4;
+  --spot-green: #3E9B5F;
+  --spot-violet: #7B6FB5;
+  --spot-pink: #EE8FA8;
+  --spot-rust: #C8553D;
+  --spot-ruby: #C62F4B;
+  --spot-water: #8FC3EA;
+  --spot-card: #D9A566;
+  --ground-sky: #A5D2F3;
+  --ground-sun: #FFD45C;
+  --ground-butter: #FFD873;
+  --ground-honey: #FBC96B;
+  --ground-blush: #F8CBD6;
+  --ground-peach: #F9D0C2;
+  --ground-salmon: #F59A86;
+  --ground-mint: #BCE4E2;
+  --ground-leaf: #CFE6C9;
+  --ground-lilac: #E4DCF7;
+  --ground-iris: #C9BEF0;
+  --ground-ice: #CFE0FF;
+  --ground-sand: #F0D9A4;
+  --font-display: Caprasimo, "Cooper Black", Georgia, serif;
+  --font-body: Figtree, system-ui, sans-serif;
+}

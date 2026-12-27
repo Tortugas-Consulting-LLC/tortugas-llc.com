@@ -10,7 +10,7 @@ Complete rebuild of tortugas-llc.com, migrated from Assemble.io to Hugo with mod
 
 ## Tech Stack
 
-- **Hugo** v0.121+ (Extended) - Static site generator
+- **Hugo** v0.158+ (Extended) - Static site generator
 - **Tailwind CSS** v3.4 - Utility-first CSS
 - **Vanilla JavaScript** - No jQuery
 - **GitHub Actions** - Automated deployment
@@ -41,7 +41,6 @@ Visit http://localhost:1313 to preview the site.
 │   └── portfolio/    # 6 portfolio projects
 ├── layouts/          # HTML templates
 ├── assets/           # CSS, JS, images
-├── data/             # YAML data files
 └── static/           # Static assets
 ```
 
@@ -63,22 +62,18 @@ website: "https://example.com"
 ---
 ```
 
-### Update Timeline
+## Commit messages
 
-Edit `data/timeline.yaml`:
-```yaml
-- year: 2024
-  title: "Milestone"
-  description: "Description"
-```
+Use [Conventional Commits](https://www.conventionalcommits.org/): `type: summary`, in the
+imperative and lowercase, such as `fix: stop the menu wrapping on phones`. An optional scope names
+the area, as in `feat(work): add a golf drawing`.
 
-### Update Skills
-
-Edit `data/skills.yaml`:
-```yaml
-- name: "Technology"
-  level: 85
-```
+| Type | Use for |
+| --- | --- |
+| `feat` | Something visitors will notice: pages, sections, drawings, design changes |
+| `fix` | A bug, broken link or layout problem |
+| `content` | Wording and case studies only |
+| `docs`, `style`, `refactor`, `perf`, `build`, `ci`, `chore` | Their usual meanings |
 
 ## Deployment
 
@@ -93,7 +88,7 @@ GitHub Actions builds and deploys to https://tortugas-llc.com
 ## Features
 
 - Modern responsive design
-- Portfolio filtering (PHP, Node.js, Ruby, React)
+- Carapace brand identity in the Tide palette (tokens in `tailwind.config.js` and `assets/css/main.css`; source kit in Tortugas-Consulting-LLC/logos)
 - Mobile-first responsive layout
 - SEO optimized
 - Fast static site generation
@@ -104,7 +99,7 @@ GitHub Actions builds and deploys to https://tortugas-llc.com
 - `/` - Homepage
 - `/about/` - About
 - `/portfolio/` - Portfolio
-- `/kansas-life/`, `/panna/`, etc. - Projects
+- `/kansas-life/`, `/young-life-wichita/`, etc. - Projects
 
 ## Legacy
 
@@ -112,10 +107,25 @@ Old Assemble.io site preserved in `legacy` branch.
 
 ## Contact
 
-**Matthew M. Keeler**
+**Tortugas Consulting, LLC**
 - Email: projects@tortugas-llc.com
-- GitHub: [@keelerm84](https://github.com/keelerm84)
 
 ---
 
 Built with [Hugo](https://gohugo.io/) and [Tailwind CSS](https://tailwindcss.com/)
+
+## Nib, the mascot
+
+The drawings are inline SVG files in `assets/nib`, added to a page with
+`{{ partial "nib.html" "<name>" }}`. In each file, the `.an` group is the part that moves;
+`assets/css/main.css` sets the movement per drawing (`.s-<name>`). Movement stops for visitors
+who prefer reduced motion.
+
+A work page picks its drawing and background with `scene` and `tint` in its front matter,
+where `tint` is the name of a ground color, such as `leaf`.
+
+The [logos repository](https://github.com/Tortugas-Consulting-LLC/logos) is the source for the
+brand: read its `BRAND.md` and `nib/NIB.md` first. `assets/css/tokens.css`, `assets/logo`, the
+favicons and the fonts are copies from it.
+
+Fonts are Caprasimo and Figtree, self-hosted in `static/fonts` under the SIL Open Font License.

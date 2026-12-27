@@ -1,18 +1,21 @@
 {{ define "main" }}
-<div class="section">
-  <div class="container mx-auto px-4">
-    <header class="section-header">
-      <h1 class="section-title">{{ .Title }}</h1>
-      {{ if .Params.subtitle }}
-        <p class="section-subtitle">{{ .Params.subtitle }}</p>
-      {{ end }}
-    </header>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-      {{ range .Pages.ByWeight }}
-        {{ partial "portfolio/card.html" . }}
-      {{ end }}
-    </div>
-  </div>
+{{ partial "page-header.html" . }}
+{{ $pages := .Pages.ByWeight }}
+<div class="jobs">
+  {{ range $i, $page := $pages }}
+    {{ $current := eq .Params.status "current" }}
+    {{- /* The current client gets a full row, and so does a last card with nothing beside it. */}}
+    {{ $wide := or $current (and (eq (add $i 1) (len $pages)) (modBool (len $pages) 2)) }}
+    <article{{ if $wide }} class="wide"{{ end }} style="background: {{ printf "var(--ground-%s)" .Params.tint | safeCSS }}">
+      {{ partial "nib.html" .Params.scene }}
+      <div>
+        <p class="eyebrow">{{ if $current }}Current client since {{ .Date.Year }}{{ else }}{{ .Params.projectDates }}{{ end }}</p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Params.subtitle }}</p>
+        <ul class="tech">{{ range .Params.technologies }}<li>{{ . }}</li>{{ end }}</ul>
+        <span class="more" aria-hidden="true">Read the case study</span>
+      </div>
+    </article>
+  {{ end }}
 </div>
 {{ end }}

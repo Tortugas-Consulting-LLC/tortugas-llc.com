@@ -1,0 +1,30 @@
+{{- $email := .Site.Params.contact.email -}}
+{{- $endpoint := .Site.Params.contact.form_endpoint -}}
+{{- $sitekey := .Site.Params.contact.turnstile_sitekey -}}
+<section id="contact" class="ct" aria-labelledby="cta-title">
+  <div class="w">
+    <figure>{{ partial "nib.html" "tea" }}<figcaption class="q">Pull up a chair. We’ll try not to spill.</figcaption></figure>
+    <div>
+      <h2 id="cta-title">Tell us about the system you depend on</h2>
+      {{- if or (and $endpoint $sitekey) hugo.IsServer }}
+      <form id="contact-form" method="post" action="{{ $endpoint }}" data-email="{{ $email }}">
+        <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>What does it do, and what worries you about it?<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        {{- /* A trap for bots: people never see this field. */}}
+        <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        {{- with $sitekey }}
+        <div class="cf-turnstile" data-sitekey="{{ . }}" data-appearance="interaction-only"></div>
+        {{- end }}
+        <button class="btn" type="submit">Send it</button>
+        <p id="form-status" role="status"></p>
+      </form>
+      <p class="or">Or write to <a href="mailto:{{ $email }}">{{ $email }}</a></p>
+      {{- else }}
+      <p>Send a few lines on what it does for your business and what worries you about it. We’ll start by understanding the problem.</p>
+      <a class="mail" href="mailto:{{ $email }}">{{ $email }}</a>
+      <a class="btn" href="mailto:{{ $email }}?subject=New%20project">Start a project</a>
+      {{- end }}
+    </div>
+  </div>
+</section>

@@ -13,8 +13,8 @@
     "url": "git://github.com/keelerm84/tortugas-llc.com.git"
   },
   "author": {
-    "name": "Matthew M. Keeler",
-    "url": "http://github.com/keelerm84/"
+    "name": "Tortugas Consulting, LLC",
+    "url": "https://tortugas-llc.com/"
   },
   "license": "MIT",
   "devDependencies": {

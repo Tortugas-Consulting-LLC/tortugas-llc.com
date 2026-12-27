@@ -1,67 +1,26 @@
 /** @type {import('tailwindcss').Config} */
+// Tailwind supplies the reset and the `prose` styles for Markdown pages. Everything else is in
+// assets/css/main.css.
 module.exports = {
-  content: [
-    './layouts/**/*.html',
-    './content/**/*.{html,md}',
-    './assets/js/**/*.js',
-  ],
+  content: ['./layouts/**/*.html', './content/**/*.{html,md}', './assets/js/**/*.js'],
   theme: {
     extend: {
-      colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
-        },
-        contrast: {
-          DEFAULT: '#8dc153',
-          50: '#f6faf1',
-          100: '#e8f5dd',
-          200: '#d4ebbe',
-          300: '#b6dd94',
-          400: '#9bcd6e',
-          500: '#8dc153',
-          600: '#6fa03e',
-          700: '#577b32',
-          800: '#47622b',
-          900: '#3c5226',
-        },
-      },
-      fontFamily: {
-        sans: [
-          'Inter',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Segoe UI',
-          'Roboto',
-          'Helvetica Neue',
-          'Arial',
-          'sans-serif',
-        ],
-      },
-      container: {
-        center: true,
-        padding: {
-          DEFAULT: '1rem',
-          sm: '2rem',
-          lg: '4rem',
-          xl: '5rem',
-          '2xl': '6rem',
+      typography: {
+        DEFAULT: {
+          css: {
+            '--tw-prose-body': 'var(--ink)',
+            '--tw-prose-headings': 'var(--ink)',
+            '--tw-prose-links': 'var(--ink)',
+            '--tw-prose-bold': 'var(--ink)',
+            '--tw-prose-bullets': 'var(--red)',
+            maxWidth: '38em',
+            fontSize: '19px',
+            lineHeight: '1.6',
+            h2: { fontWeight: '400', fontSize: '34px', lineHeight: '1.1', marginTop: '1.5em', marginBottom: '.5em' },
+          },
         },
       },
     },
   },
-  plugins: [
-    require('@tailwindcss/typography'),
-    require('@tailwindcss/forms'),
-  ],
+  plugins: [require('@tailwindcss/typography')],
 }
