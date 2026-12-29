@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tortugas Consulting, LLC</title>
+		<link>https://tortugas-llc.com/</link>
+		<description>Recent content on Tortugas Consulting, LLC</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="https://tortugas-llc.com/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Kansas Life</title>
+				<link>https://tortugas-llc.com/kansas-life/</link>
+				<pubDate>Sat, 01 Oct 2011 00:00:00 +0000</pubDate>
+				<guid>https://tortugas-llc.com/kansas-life/</guid>
+				<description>We took over Kansas Life&amp;rsquo;s payroll and commission system in 2011. We have modernized it a piece at a time ever since, without a rewrite.</description>
+			</item>
+			<item>
+				<title>Natural Organic Warehouse</title>
+				<link>https://tortugas-llc.com/natural-organic-warehouse/</link>
+				<pubDate>Sat, 01 Oct 2011 00:00:00 +0000</pubDate>
+				<guid>https://tortugas-llc.com/natural-organic-warehouse/</guid>
+				<description>We turned an off-the-shelf store into one that knew which products could be sold in which states, how to box an order and what tax to charge. We looked after it for ten years.</description>
+			</item>
+			<item>
+				<title>Young Life Global Leaders</title>
+				<link>https://tortugas-llc.com/young-life-leaders/</link>
+				<pubDate>Sat, 01 Feb 2014 00:00:00 +0000</pubDate>
+				<guid>https://tortugas-llc.com/young-life-leaders/</guid>
+				<description>We took over a student sponsorship platform in 2014, modernized it and have run it ever since. It is now being retired as Young Life moves to a single in-house platform.</description>
+			</item>
+			<item>
+				<title>Young Life Wichita</title>
+				<link>https://tortugas-llc.com/young-life-wichita/</link>
+				<pubDate>Fri, 01 Nov 2013 00:00:00 +0000</pubDate>
+				<guid>https://tortugas-llc.com/young-life-wichita/</guid>
+				<description>We built a youth ministry its own event reservation system in about five weeks, then looked after it until 2021. It handled reservations, sponsors and guest lists.</description>
+			</item>
+	</channel>
+</rss>
